@@ -22,6 +22,8 @@ services:
       - static_volume:/app/static
     env_file:
       - .env
+    environment:
+      - ALLOWED_HOSTS=31.58.77.252,localhost,127.0.0.1
     depends_on:
       - db
       - redis
