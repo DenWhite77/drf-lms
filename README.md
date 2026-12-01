@@ -2,13 +2,37 @@
 
 Учебный проект: API для управления курсами и уроками на Django REST Framework.
 
+## 🚀 Запуск через Docker и CI/CD
+
+Проект полностью подготовлен к продакшен-развертыванию.
+
+### Docker
+В репозитории настроены `Dockerfile` и `docker-compose.yml`. Для запуска всего стека (Django, PostgreSQL, Redis, Celery, Nginx) выполните:
+```bash
+docker compose up -d --build
+```
+Приложение будет доступно по IP-адресу сервера (порт 80).
+
+### CI/CD (GitHub Actions)
+Настроен пайплайн (.github/workflows/ci.yml), который:
+Запускается при пуше в main.
+Выполняет линтинг (flake8) и тесты Django.
+В случае успеха автоматически деплоит проект на удалённый VPS через SSH.
+
+### Безопасность 
+Все секреты (SECRET_KEY, Stripe, БД) вынесены в переменные окружения (.env).
+DEBUG=False в продакшене.
+Файлы .env и venv/ добавлены в .gitignore.
+
 ## Технологии
 
-- Python 3.10+
-- Django
-- Django REST Framework
-- SQLite
-- Pillow
+- Python 3.12+
+-   Django & Django REST Framework
+-  PostgreSQL
+-   Redis & Celery (фоновые задачи)
+-   Nginx + Gunicorn (продакшен-сервер)
+-   Docker & Docker Compose
+-   GitHub Actions (CI/CD)
 
 ## Установка и запуск
 
@@ -30,7 +54,7 @@ source .venv/bin/activate   # Linux / macOS
 pip install -r requirements.txt
 ```
 
-### 3. Миграции и запуск
+### 4. Миграции и запуск
 ```bash
 python manage.py migrate
 python manage.py createsuperuser
