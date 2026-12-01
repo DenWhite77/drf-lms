@@ -25,7 +25,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-on=wrvz7y9c@sl=^e!0-ce2q7n4nhmgk5%0eza^_2a-vzwixnd'
+# SECRET_KEY = 'django-insecure-on=wrvz7y9c@sl=^e!0-ce2q7n4nhmgk5%0eza^_2a-vzwixnd'
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False').lower() == 'true'
@@ -157,7 +157,8 @@ REST_FRAMEWORK = {
 
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-default-key')
-STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY')
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY', 'sk_test_dummy')
+STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY', 'pk_test_dummy')
 
 
 REDIS_HOST = os.getenv('REDIS_HOST', '127.0.0.1')
