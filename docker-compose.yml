@@ -24,6 +24,7 @@ services:
       - .env
     environment:
       - ALLOWED_HOSTS=31.58.77.252,localhost,127.0.0.1
+      - DEBUG=False
     depends_on:
       - db
       - redis
