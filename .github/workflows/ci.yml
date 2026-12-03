@@ -2,9 +2,9 @@ name: Django CI/CD Pipeline
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main", "develop" ]
   pull_request:
-    branches: [ "main", "master" ]
+    branches: [ "main", "develop" ]
 
 jobs:
   test:
@@ -49,10 +49,18 @@ jobs:
           STRIPE_SECRET_KEY: 'sk_test_dummy'
           STRIPE_PUBLISHABLE_KEY: 'pk_test_dummy'
 
-  deploy:
+  build:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image
+        run: docker build -t drf-lms:${{ github.sha }} .
+
+  deploy:
+    needs: [test, build]
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
 
     steps:
       - name: Checkout code
@@ -65,7 +73,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "."
-          target: "/root/drf-lms"
+          target: "/home/ubuntu/drf-lms"
 
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.0.3
@@ -74,7 +82,7 @@ jobs:
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
-            cd /root/drf-lms
+            cd /home/ubuntu/drf-lms
             echo "${{ secrets.ENV_FILE }}" > .env
             docker compose down
             docker compose up -d --build
