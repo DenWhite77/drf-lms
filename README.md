@@ -1,5 +1,5 @@
 # DRF LMS
-
+**Задеплоенное приложение:** http://153.51.176.66
 Учебный проект: API для управления курсами и уроками на Django REST Framework.
 
 ## 🚀 Запуск через Docker и CI/CD
@@ -18,6 +18,12 @@ docker compose up -d --build
 Запускается при пуше в main.
 Выполняет линтинг (flake8) и тесты Django.
 В случае успеха автоматически деплоит проект на удалённый VPS через SSH.
+
+#### GitHub Secrets
+- `SSH_HOST` — IP-адрес сервера
+- `SSH_USER` — имя пользователя (ubuntu)
+- `SSH_PRIVATE_KEY` — приватный SSH-ключ
+- `ENV_FILE` — содержимое файла .env
 
 ### Безопасность 
 Все секреты (SECRET_KEY, Stripe, БД) вынесены в переменные окружения (.env).
@@ -60,26 +66,6 @@ python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
-
-## API Эндпоинты
-
-### Курсы
-- `GET /api/courses/` — список курсов
-- `POST /api/courses/` — создание курса
-- `GET /api/courses/{id}/` — получение курса
-- `PUT /api/courses/{id}/` — обновление курса
-- `DELETE /api/courses/{id}/` — удаление курса
-
-### Уроки
-- `GET /api/lessons/` — список уроков
-- `POST /api/lessons/` — создание урока
-- `GET /api/lessons/{id}/` — получение урока
-- `PATCH /api/lessons/{id}/` — обновление урока
-- `DELETE /api/lessons/{id}/` — удаление урока
-
-### Пользователи (доп. задание)
-- `GET /api/users/{id}/` — профиль пользователя
-- `PATCH /api/users/{id}/` — обновление профиля пользователя
 
 ## API Эндпоинты
 
