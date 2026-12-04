@@ -173,5 +173,6 @@ python manage.py create_test_data
 В терминале (где `.venv`, но не в `shell`) запусти:
  - python manage.py test
 
+
 ## Автор
 DenWhite77
